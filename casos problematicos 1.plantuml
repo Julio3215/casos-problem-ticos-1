@@ -1,0 +1,68 @@
+@startuml
+left to right direction
+actor "Estudiante" as Est
+actor "Docente" as Doc
+actor "Administrador" as Admin
+actor "Sistema de Calendario" as Cal
+
+rectangle "Sistema de Reserva de Salones" {
+  
+  usecase "Visualizar disponibilidad en tiempo real" as UC1
+  usecase "Realizar reserva de salón" as UC2
+  usecase "Confirmar reserva automáticamente" as UC3
+  usecase "Notificar conflictos o cancelaciones" as UC4
+  usecase "Gestionar permisos de reserva" as UC5
+  usecase "Integrar con calendario académico" as UC6
+
+  Est --> UC1
+  Est --> UC2
+  Est --> UC3
+  Est --> UC4
+  
+  Doc --> UC1
+  Doc --> UC2
+  Doc --> UC3
+  Doc --> UC4
+  Doc --> UC5
+  
+  Admin --> UC5
+  Admin --> UC4
+  
+  UC6 --> Cal
+}
+
+' --- Historias de Usuario como notas asociadas ---
+
+note right of UC1
+HU1: Como estudiante  
+quiero ver la disponibilidad  
+de salones en tiempo real  
+para saber qué espacios están libres.
+end note
+
+note bottom of UC2
+HU2: Como docente  
+quiero reservar un salón  
+para garantizar un espacio para mis clases.
+end note
+
+note right of UC3
+HU3: Como usuario  
+quiero recibir confirmación inmediata  
+para evitar doble reserva o dudas.
+end note
+
+note left of UC4
+HU4: Como estudiante  
+quiero recibir notificaciones  
+de conflictos o cancelaciones  
+para reprogramar mis actividades.
+end note
+
+note right of UC5
+HU5: Como administrador  
+quiero gestionar permisos de reserva  
+para controlar el uso de salones y laboratorios.
+end note
+
+@enduml
